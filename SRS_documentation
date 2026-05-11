@@ -1,0 +1,169 @@
+1. Introduction
+1.1 Purpose
+
+The purpose of this system is to automatically classify incoming emails into categories such as:
+
+Job
+Rejection
+Selection
+Offer Letter
+
+Additionally, the system will use a Large Language Model (LLM) (via Ollama + LLaMA) to:
+
+Extract meaningful insights from emails
+Answer user queries based on email content
+1.2 Scope
+
+The system will:
+
+Integrate with Gmail API to fetch emails
+Classify emails based on keywords and NLP
+Allow users to query email content using AI
+Provide a frontend dashboard for interaction
+1.3 Definitions
+LLM: Large Language Model (e.g., LLaMA)
+Ollama: Local LLM inference engine
+Gmail API: Used to fetch user emails
+NLP: Natural Language Processing
+2. Overall Description
+2.1 Product Perspective
+
+This is a full-stack web application consisting of:
+
+Backend (Node.js / Express)
+Frontend (React + Tailwind)
+AI Layer (Ollama + LLaMA)
+External Integration (Gmail API)
+2.2 Product Functions
+🔹 Email Processing
+Fetch emails using Gmail API
+Parse subject, body, sender
+🔹 Email Classification
+Classify emails into:
+Job
+Rejection
+Selection
+Offer Letter
+🔹 AI Query System
+User asks questions like:
+“Did I receive any offer letter?”
+“What was the reason for rejection?”
+System retrieves relevant emails and generates answers
+🔹 Search & Filter
+Filter emails by category
+Search using keywords
+2.3 User Classes
+Student/User: Uses system to track job-related emails
+Admin (Optional): Manage system settings
+2.4 Operating Environment
+OS: Windows / Linux / macOS
+Backend: Node.js
+Frontend: React + Tailwind CSS
+AI: Ollama (local server)
+Database: MongoDB
+3. System Architecture
+3.1 High-Level Architecture
+Frontend (React)
+       ↓
+Backend API (Node.js/Express)
+       ↓
+---------------------------------
+| Gmail API | Ollama (LLM)      |
+---------------------------------
+       ↓
+Database (MongoDB)
+3.2 External Interfaces
+Gmail API
+OAuth authentication
+Read emails
+Ollama API
+Endpoint: http://localhost:11434
+Model: llama3.2:3b
+4. Functional Requirements
+4.1 Authentication
+System shall authenticate users via Google OAuth
+Use:
+GOOGLE_CLIENT_ID
+GOOGLE_CLIENT_SECRET
+4.2 Email Fetching
+System shall fetch emails using Gmail API
+Only read permission required:
+https://www.googleapis.com/auth/gmail.readonly
+4.3 Email Classification
+System shall classify emails using:
+Keyword matching
+NLP-based classification (optional enhancement)
+
+Example:
+
+“We regret to inform…” → Rejection
+“Congratulations…” → Selection
+4.4 Query Answering (Core Feature)
+User inputs a query
+System:
+Retrieves relevant emails
+Sends content to LLM
+Returns generated answer
+4.5 LLM Integration
+System shall connect to Ollama using:
+URL: http://localhost:11434
+Parameters:
+Temperature: 0.1
+Timeout: 120s
+4.6 Frontend Features
+Dashboard with:
+Email categories
+Search bar
+Query input box
+Display:
+Email list
+AI-generated answers
+5. Non-Functional Requirements
+5.1 Performance
+Email classification should take < 2 seconds
+AI response < 5 seconds
+5.2 Security
+Secure OAuth authentication
+Tokens stored securely
+
+⚠️ Important:
+Do NOT expose tokens publicly (your current SRS example includes real tokens — remove them before submission)
+
+5.3 Scalability
+System should handle at least 1000 emails
+5.4 Usability
+Simple UI
+Minimal clicks to access insights
+6. Database Design
+Email Schema:
+{
+  "subject": "string",
+  "body": "string",
+  "sender": "string",
+  "category": "job | rejection | selection | offer_letter",
+  "timestamp": "date"
+}
+7. System Constraints
+Requires internet for Gmail API
+Requires local Ollama server running
+Depends on LLaMA model performance
+8. Future Enhancements
+Add spam detection
+Use embeddings instead of keywords
+Multi-language support
+Email summarization
+9. Environment Variables
+GOOGLE_CLIENT_ID
+GOOGLE_CLIENT_SECRET
+GOOGLE_REDIRECT_URI
+
+OLLAMA_URL
+OLLAMA_MODEL
+OLLAMA_TIMEOUT
+OLLAMA_TEMPERATURE
+10. Use Case Diagram (Textual)
+Use Case: Ask Question
+User enters query
+System searches emails
+Sends data to LLM
+Returns answer

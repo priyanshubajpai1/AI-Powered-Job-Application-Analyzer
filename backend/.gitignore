@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Google API credentials & OAuth tokens
+credentials.json
+token.json
+*.pem
+service-account*.json
+
+# Nodemon runtime
+.runtime/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build output
+dist/
+
+# Editor
+.DS_Store
+Thumbs.db
